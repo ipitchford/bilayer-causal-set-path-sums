@@ -1,0 +1,277 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 2 December 2026 for 0.1.0-candidate from the dated searches and source reading of the internal AI-assisted review (December 2026), refs.bib, PRIOR_ART.md, REVIEW_SUMMARY.md and the paper (Sections 1, 4, 6 and 9). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "At the alternating phase zeta = -1: G_n(-1) = (-1)^(n+1)/n!, N_n(-1) = 0 (n >= 2), and log U_n(-1) = (log 2)n^2/8 + O(n log n) with U_n(-1) > 0 for large n (and for every n <= 40 except n = 2)",
+   "unit": "statement",
+   "paperLocation": "Theorem 1; Sections 5-6",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar (papers citing Loomis-Carlip 2018, 30 papers) with arXiv abstract pages; web search 2025-2026; the Evidence Press corpus",
+     "query": "exact two-level / bilayer causal set path sum; labelled vs unlabelled causal sets path integral; symmetry factor 1/|Aut| causal set path sum; leading entropy suppression non-manifold-like causal sets"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: Loomis-Carlip arXiv:1709.00064, Mathur-Singh-Surya arXiv:2009.07623, Carlip-Carlip-Surya arXiv:2209.00327 and arXiv:2311.18238, Carlip arXiv:2405.14059, Henson-Rideout-Sorkin-Surya arXiv:1504.05902, Dowker-Liu-Lloyd-Jones arXiv:2501.00139",
+     "query": "LC Eqs. 3.3, 4.2, 4.4-4.5, 4.7, 4.13, 4.15, A.7-A.10, A.17 and Sec. 5; MSS n. 3, Sec. 3.1, Sec. 3.4; CCS24 Sec. 2; Carlip review two-level factor; HRSS n! remark; DLL Eq. 2"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Harary 1958 (msp.org), Farrugia survey 1999 Sec. 7.37 and Table 7.6 (author site), Brudnyi-Yomdin arXiv:1312.6050; web search",
+     "query": "self-complementary bipartite graphs generating function; bicoloured graph counting product group; Remez inequality real polynomials measure of sublevel sets; Jensen formula zeros of polynomials exponential bound"
+    }
+   ],
+   "closestPriorWork": "Loomis-Carlip 2018 (leading-entropy estimate; zeta = -1 is the endpoint of their range); Harary 1958 and Quinn 1979 via Farrugia Table 7.6 (counting of self-complementary bipartite graphs)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the graph enumeration is classical and credited, with no priority claim; its use to evaluate the unit-weight path sum and the labelled closed forms are new within the searches"
+  },
+  {
+   "claim": "Labelled and symmetry-weighted sums L_n, N_n, G_n have quadratic rate zero on the open arc |1+zeta| < 1 outside a set of Hausdorff dimension zero",
+   "unit": "statement",
+   "paperLocation": "Theorem 2; Section 5",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar (papers citing Loomis-Carlip 2018, 30 papers) with arXiv abstract pages; web search 2025-2026; the Evidence Press corpus",
+     "query": "exact two-level / bilayer causal set path sum; labelled vs unlabelled causal sets path integral; symmetry factor 1/|Aut| causal set path sum; leading entropy suppression non-manifold-like causal sets"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: Loomis-Carlip arXiv:1709.00064, Mathur-Singh-Surya arXiv:2009.07623, Carlip-Carlip-Surya arXiv:2209.00327 and arXiv:2311.18238, Carlip arXiv:2405.14059, Henson-Rideout-Sorkin-Surya arXiv:1504.05902, Dowker-Liu-Lloyd-Jones arXiv:2501.00139",
+     "query": "LC Eqs. 3.3, 4.2, 4.4-4.5, 4.7, 4.13, 4.15, A.7-A.10, A.17 and Sec. 5; MSS n. 3, Sec. 3.1, Sec. 3.4; CCS24 Sec. 2; Carlip review two-level factor; HRSS n! remark; DLL Eq. 2"
+    }
+   ],
+   "closestPriorWork": "Loomis-Carlip 2018 Eq. 4.13 and 4.15 (predicted negative rate); Carlip 2024 review (e^{-bn^2})",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no exact evaluation of the two-level sums found"
+  },
+  {
+   "claim": "Unit weight inside the Loomis-Carlip range: positive-measure set of couplings with |U_n| >= e^{gamma n^2} for infinitely many n; mean-square rate (log 2)/4",
+   "unit": "statement",
+   "paperLocation": "Theorem 3; Section 7",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar (papers citing Loomis-Carlip 2018, 30 papers) with arXiv abstract pages; web search 2025-2026; the Evidence Press corpus",
+     "query": "exact two-level / bilayer causal set path sum; labelled vs unlabelled causal sets path integral; symmetry factor 1/|Aut| causal set path sum; leading entropy suppression non-manifold-like causal sets"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: Loomis-Carlip arXiv:1709.00064, Mathur-Singh-Surya arXiv:2009.07623, Carlip-Carlip-Surya arXiv:2209.00327 and arXiv:2311.18238, Carlip arXiv:2405.14059, Henson-Rideout-Sorkin-Surya arXiv:1504.05902, Dowker-Liu-Lloyd-Jones arXiv:2501.00139",
+     "query": "LC Eqs. 3.3, 4.2, 4.4-4.5, 4.7, 4.13, 4.15, A.7-A.10, A.17 and Sec. 5; MSS n. 3, Sec. 3.1, Sec. 3.4; CCS24 Sec. 2; Carlip review two-level factor; HRSS n! remark; DLL Eq. 2"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Harary 1958 (msp.org), Farrugia survey 1999 Sec. 7.37 and Table 7.6 (author site), Brudnyi-Yomdin arXiv:1312.6050; web search",
+     "query": "self-complementary bipartite graphs generating function; bicoloured graph counting product group; Remez inequality real polynomials measure of sublevel sets; Jensen formula zeros of polynomials exponential bound"
+    }
+   ],
+   "closestPriorWork": "Loomis-Carlip 2018; Mathur-Singh-Surya 2021 Sec. 3.1 (non-dominant two-level orders may matter)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "MSS anticipated the importance of non-dominant two-level orders; the growth result is new within the searches"
+  },
+  {
+   "claim": "No weighting obeys the leading-entropy rate; the symmetry factor decides decay versus growth; relative to unsigned counts every weighting is suppressed; the failing step is the largest-term replacement (fixed labelled layers reproduce the exponential factor exactly; summing over layer sizes gives a limit of 2)",
+   "unit": "statement",
+   "paperLocation": "Corollary 4, Proposition 5, Remark 6",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar (papers citing Loomis-Carlip 2018, 30 papers) with arXiv abstract pages; web search 2025-2026; the Evidence Press corpus",
+     "query": "exact two-level / bilayer causal set path sum; labelled vs unlabelled causal sets path integral; symmetry factor 1/|Aut| causal set path sum; leading entropy suppression non-manifold-like causal sets"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: Loomis-Carlip arXiv:1709.00064, Mathur-Singh-Surya arXiv:2009.07623, Carlip-Carlip-Surya arXiv:2209.00327 and arXiv:2311.18238, Carlip arXiv:2405.14059, Henson-Rideout-Sorkin-Surya arXiv:1504.05902, Dowker-Liu-Lloyd-Jones arXiv:2501.00139",
+     "query": "LC Eqs. 3.3, 4.2, 4.4-4.5, 4.7, 4.13, 4.15, A.7-A.10, A.17 and Sec. 5; MSS n. 3, Sec. 3.1, Sec. 3.4; CCS24 Sec. 2; Carlip review two-level factor; HRSS n! remark; DLL Eq. 2"
+    }
+   ],
+   "closestPriorWork": "Loomis-Carlip 2018 Sec. 5 (flagged labelled/unlabelled subtleties); CCS24 Sec. 2, MSS n. 3, HRSS (n! argument for positive counts); Dowker-Liu-Lloyd-Jones 2025 Eq. 2 (optional symmetry factor)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the labelled/unlabelled concern was flagged by Loomis and Carlip; the exact resolution and the location of the failing step are new within the searches"
+  },
+  {
+   "claim": "Method: minimum-set decomposition giving closed forms for labelled sums; Jensen formula to bound their zeros; Polya-Burnside reduction of the unit-weight sum to bicoloured graph counts; Remez inequality transferring growth at one point to a positive-measure set of couplings",
+   "unit": "method",
+   "paperLocation": "Sections 5-7",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Harary 1958 (msp.org), Farrugia survey 1999 Sec. 7.37 and Table 7.6 (author site), Brudnyi-Yomdin arXiv:1312.6050; web search",
+     "query": "self-complementary bipartite graphs generating function; bicoloured graph counting product group; Remez inequality real polynomials measure of sublevel sets; Jensen formula zeros of polynomials exponential bound"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar (papers citing Loomis-Carlip 2018, 30 papers) with arXiv abstract pages; web search 2025-2026; the Evidence Press corpus",
+     "query": "exact two-level / bilayer causal set path sum; labelled vs unlabelled causal sets path integral; symmetry factor 1/|Aut| causal set path sum; leading entropy suppression non-manifold-like causal sets"
+    }
+   ],
+   "closestPriorWork": "Harary 1958 (product-group method); Quinn 1979 via Farrugia (self-complementary bipartite graphs); Brudnyi-Yomdin 2016 Thm 1.1 (Remez-type inequality); Jensen formula (classical)",
+   "verdict": "known-cited",
+   "verdictNote": "each tool is classical and credited; the combination for causal-set path sums is new within the searches"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Loomis, S. P. and Carlip, S., Class. Quantum Grav. 35 (2018) 024002",
+   "usedFor": "the estimate under test",
+   "readWhat": "arXiv:1709.00064 in full; Eqs. 3.1, 3.3, 4.2, 4.4-4.5, 4.7, 4.8, 4.13, 4.15, A.7-A.10, A.17; Sec. 5",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/aa980b",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Mathur, A., Singh, A. A. and Surya, S., Class. Quantum Grav. 38 (2021) 045017",
+   "usedFor": "link action; n! remark; non-dominant two-level orders; KR + dust",
+   "readWhat": "arXiv:2009.07623 in full; n. 3, Secs. 3.1, 3.4",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/abd300",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Carlip, P., Carlip, S. and Surya, S., Class. Quantum Grav. 40 (2023) 095004",
+   "usedFor": "reliance on the two-level result",
+   "readWhat": "arXiv:2209.00327 in full",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/acc50c",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Carlip, P., Carlip, S. and Surya, S., Class. Quantum Grav. 41 (2024) 145005",
+   "usedFor": "labelled-to-unlabelled n! argument",
+   "readWhat": "arXiv:2311.18238 in full; Sec. 2",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/ad506e",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Carlip, S., Gen. Relativ. Gravit. 56 (2024) 95",
+   "usedFor": "current statement of the suppression factor",
+   "readWhat": "arXiv:2405.14059 in full",
+   "evidenceLocator": "https://doi.org/10.1007/s10714-024-03281-1",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Henson, J., Rideout, D., Sorkin, R. D. and Surya, S., Exp. Math. 26 (2017) 253-266",
+   "usedFor": "2^{n^2/4} count; n! remark for positive enumeration",
+   "readWhat": "arXiv:1504.05902 in full",
+   "evidenceLocator": "https://doi.org/10.1080/10586458.2016.1158134",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Dowker, F., Liu, R. and Lloyd-Jones, D., Class. Quantum Grav. 42 (2025) 205006",
+   "usedFor": "optional symmetry factor 1/|Aut C|",
+   "readWhat": "arXiv:2501.00139 in full; Eq. 2",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/ae0be5",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Harary, F., Pacific J. Math. 8 (1958) 743-755",
+   "usedFor": "bicoloured graph counting",
+   "readWhat": "the complete paper from msp.org",
+   "evidenceLocator": "https://doi.org/10.2140/pjm.1958.8.743",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Farrugia, A., Self-complementary graphs and generalisations (MSc thesis, Malta, 1999)",
+   "usedFor": "record of Quinn's generating function and Table 7.6",
+   "readWhat": "full survey from the author site; Sec. 7.37 and Table 7.6",
+   "evidenceLocator": "https://alastairfarrugia.net/sc-graph/sc-graph-survey.pdf",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Brudnyi, A. and Yomdin, Y., J. Aust. Math. Soc. 100 (2016) 163-181",
+   "usedFor": "Remez-type inequality",
+   "readWhat": "arXiv:1312.6050 in full; Theorem 1.1",
+   "evidenceLocator": "https://doi.org/10.1017/S1446788715000488",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Quinn, S. J., in Combinatorial Mathematics VI, LNM 748 (1979) 98-111",
+   "usedFor": "credited via Farrugia Sec. 7.37 for the generating function and small table; the paper states this as a secondary attribution and compares only with Farrugia Table 7.6",
+   "readWhat": "Farrugia's account (Sec. 7.37, Table 7.6), checked against the crediting sentence by the coordinator; no result depends on the chapter",
+   "evidenceLocator": "https://doi.org/10.1007/BFb0102688",
+   "date": "2026-12-02"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Two-level sector only, with the link action, at fixed size",
+   "closingQuestion": "Does the same failure of leading-entropy estimates occur for three-layer (Kleitman-Rothschild) orders with the full action?",
+   "triedOrSearched": "scoped; stated in the abstract, Section 1 and Section 9 (Scope, Open problems)",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem in Section 9",
+   "whyNotClosedNow": "Open problem in Section 9"
+  },
+  {
+   "limitation": "Interior unit-weight result is measure-theoretic; pointwise growth at a named coupling is Conjecture 7",
+   "closingQuestion": "Is liminf n^{-2} log|U_n(zeta)| > 0 at every interior coupling?",
+   "triedOrSearched": "Jensen route fails (O(n^2) zeros near zeta = -1); a Remez sublevel-set estimate is not summable in n; 50-digit numerics to n = 26 support the conjecture",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Conjecture 7 with the stated obstacle",
+   "whyNotClosedNow": "Conjecture 7 with the stated obstacle"
+  },
+  {
+   "limitation": "Whether the two-level sector dominates the full path sum relative to manifold-like orders",
+   "closingQuestion": "What is the relative weight of manifold-like orders?",
+   "triedOrSearched": "outside the scope; Corollary 4(c) shows suppression relative to the sector's own unsigned count",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated as not decided in Sections 1 and 9",
+   "whyNotClosedNow": "stated as not decided in Sections 1 and 9"
+  },
+  {
+   "limitation": "Which weighting the dynamics selects",
+   "closingQuestion": "Which measure is physically right?",
+   "triedOrSearched": "a physics question beyond the mathematics; the paper compares all four",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem in Section 9",
+   "whyNotClosedNow": "Open problem in Section 9"
+  },
+  {
+   "limitation": "Exact positivity of U_n(-1) beyond small n",
+   "closingQuestion": "Is U_n(-1) > 0 for all n other than 2?",
+   "triedOrSearched": "pruned exact evaluation to n = 40 (verify.py check 3); positivity for large n is proved",
+   "estimatedCost": "minutes",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Isolated events might drive the distinctions",
+   "closingQuestion": "Do the distinctions survive excluding isolated events?",
+   "triedOrSearched": "Section 8 proves they do; verify.py check 1 checks the isolate-free polynomials",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review, Codex (gpt-6-astra) and the lead",
+  "date": "2026-12-02",
+  "proposals": [
+   "locate the failing step of the estimate",
+   "extend the interior result to the whole Loomis-Carlip range",
+   "absolute versus relative suppression",
+   "statements at named couplings",
+   "exact positivity range of U_n(-1)",
+   "pointwise or almost-everywhere lower bound for U_n at interior couplings"
+  ],
+  "actions": [
+   "done: Proposition 5 and Remark 6",
+   "done: Theorem 3 for every h <= 2",
+   "done: Corollary 4",
+   "done: Table 1 and Conjecture 7 (numerics)",
+   "done: n <= 40 in verify.py",
+   "attempted, not landed: stated as Conjecture 7 with the obstacle"
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+Check 1: complete edge-count polynomials of U_n, L_n, N_n and their isolate-free versions agree with brute-force enumeration for n <= 7.
+Check 2: signed sums at q = -1 computed for n <= 24; L_n(-1) = (-1)^(n+1) and N_n(-1) = 0 (n >= 2) confirmed.
+Check 3: U_n(-1) > 0 for every n <= 40 except n = 2, where U_2(-1) = 0.
+         f_40 = 12239857835156820123091242258533755418153568
+         U_40(-1) = 12183143579636856279280978704080732174443168
+         f_39/f_40 = 4.633571e-03
+Check 4: F_{m,b}(-1) equals Quinn's count (Farrugia Table 7.6) for all m <= 3, b <= 4 except (2,2): 3 with named colours, 2 when colours may be swapped.
+ALL CHECKS PASSED

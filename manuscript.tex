@@ -1,0 +1,347 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{215867}
+\hypersetup{colorlinks=true,allcolors=ink,
+  pdftitle={Exact two-level causal-set path sums and the leading-entropy suppression estimate},
+  pdfauthor={Anonymous}}
+\setlength{\parskip}{4pt plus 1pt}\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\title{\textbf{Exact two-level causal-set path sums and the\\ leading-entropy suppression estimate}\\[4pt]
+\large None of four standard weightings follows the predicted rate; the symmetry factor decides between decay and growth}
+\author{Anonymous}
+\date{December 2026\quad DOI \href{https://doi.org/10.5281/zenodo.24751936}{10.5281/zenodo.24751936}}
+\begin{document}
+\maketitle
+\begin{abstract}
+In causal set theory the gravitational path integral over $n$-element causal sets is a finite sum over partial orders, and most orders look nothing like spacetime. Loomis and Carlip estimated the Lorentzian path sum over $n$-element two-level orders (no chain of three events) by replacing exact counts with their leading entropy, and predicted that it decays like $\exp[\tfrac{n^2}{4}\log|1+\zeta|]$, where $\zeta$ is the phase carried by each causal link and $|1+\zeta|<1$ in a range of couplings. We evaluate the exact sums for four standard ways of weighting histories: unit weight per order, inverse-automorphism weight, arbitrary labels and natural labels. None of them follows the estimate throughout the claimed range. Throughout the open arc $|1+\zeta|<1$ the three labelled or symmetry-weighted sums have quadratic rate zero outside a set of couplings of Hausdorff dimension zero. The unit-weight sum grows instead: at the alternating phase $\zeta=-1$ its logarithm is $(\log 2)n^2/8+O(n\log n)$, and for each fixed $\gamma<(\log2)/8$ the Loomis--Carlip range contains a set of couplings of positive measure on which $|U_n|\ge e^{\gamma n^2}$ for infinitely many $n$. With inverse-automorphism weight the sector still vanishes, but at almost every coupling no faster than $e^{-O(n\log n)}$. The failing step is the replacement of an oscillating sum by its largest term: on one fixed, labelled, balanced pair of layers the exact sum matches the exponential factor of the estimate, yet summing the same count over layer sizes already gives a limit of $2$. Relative to the unsigned count, every weighting still suppresses the sector on $|1+\zeta|\le1$, by at least $\exp[-(\log2)n^2/8+O(n\log n)]$. The same distinctions hold when isolated events are excluded. Exact integer checks and numerics at fixed couplings accompany the proofs.
+\end{abstract}
+
+\section{Introduction}
+\paragraph{The problem.} A causal set models spacetime as a finite set of events together with the relation ``can influence''. The relation is a partial order. Sprinkling points into a Lorentzian manifold produces causal sets that approximate it, but such ``manifold-like'' orders are extremely rare. Almost all partial orders on $n$ elements have only three layers (Kleitman--Rothschild orders), and the number of orders grows like $2^{n^2/4}$ \cite{hrss}. If spacetime is to emerge from a sum over causal sets, the dynamics must suppress this enormous entropy of non-manifold-like orders.
+
+\paragraph{Why it matters.} The proposed quantum dynamics is a Lorentzian path sum: each order $C$ receives the phase $e^{iS(C)/\hbar}$ of a discrete Einstein--Hilbert action, the Benincasa--Dowker--Glaser (BDG) action, and the phases are added. Destructive interference can then suppress classes of orders that are entropically dominant. Loomis and Carlip \cite{lc} presented the first analytic argument for this mechanism, for the class of two-level orders, those with no chain of three distinct events. Mathur, Singh and Surya \cite{mss} extended it to the dominant layered orders with the action truncated to its link term, and Carlip, Carlip and Surya \cite{ccs22,ccs24} extended it to the full action on those orders; Carlip's review \cite{carlip24} presents the two-level result as a suppression factor $e^{-bn^2}$. These arguments are a central part of the case that continuum behaviour could emerge from the path sum without extra assumptions.
+
+\paragraph{What was known.} For two-level orders every relation is a link, so the BDG action reduces to $S(C)/\hbar=\mu n+\mu\lambda_0 e(C)$, where $\mu$ and $\lambda_0$ are coupling constants and $e(C)$ counts links \cite[Eq.~(3.1)]{lc}. Each link then contributes a phase $\zeta=e^{i\mu\lambda_0}$, and the claimed suppression concerns couplings with $|1+\zeta|<1$. Loomis and Carlip wrote the path sum ``simply'' as a sum over causal sets with unit coefficient, remarking that a combinatorial symmetry weight ``will not affect our conclusions'' \cite[Sec.~3]{lc}. To evaluate it they counted the ways of choosing a given number of relations between two prescribed sets of elements \cite[Eq.~(4.2)]{lc}, bounded the number of orders with a given link fraction above and below up to factors $e^{o(n^2)}$ \cite[Eqs.~(4.4)--(4.5)]{lc}, replaced the sum by an integral over the link fraction, and evaluated it by steepest descent. The saddle point gives an amplitude of modulus $\exp[\tfrac{n^2}{4}\log(2\cos\beta)]$ up to a prefactor \cite[Eq.~(4.13)]{lc}, where $\beta=-\mu\lambda_0/2$. Their appendix argues that the end segments of the deformed contour are also exponentially suppressed \cite[Eqs.~(A.7)--(A.10)]{lc}, and bounds the higher-order terms along the steepest-descent line, which guarantees suppression of the saddle contribution when $\tan\beta>((27/4)e^{-1/2}-1)^{1/2}\approx1.759$ \cite[Eq.~(4.15)]{lc}.
+
+Later papers work with labelled orders and argue that relabelling changes a count by at most a factor $n!=e^{O(n\log n)}$, negligible against $2^{n^2/4}$, so that their conclusions also hold for unlabelled orders \cite[Sec.~2]{ccs24}, \cite[n.~3]{mss}; the same observation about positive enumeration appears in \cite{hrss}. Loomis and Carlip themselves flagged ``subtleties involving the difference between labeled and unlabeled causal sets that require careful attention'' \cite[Sec.~5]{lc}. Mathur, Singh and Surya observed that the restricted path sum also contains non-dominant two-level orders, such as an antichain with a single relation, which ``seem important in estimating the leading order contribution'' \cite[Sec.~3.1]{mss}, and they found that a family of Kleitman--Rothschild orders accompanied by an antichain of unrelated elements (``KR + dust'') is not suppressed by the link action \cite[Sec.~3.4]{mss}. Dowker, Liu and Lloyd-Jones write the path sum over order-isomorphism classes with an optional symmetry factor $1/|\Aut C|$ \cite[Eq.~(2)]{dll}.
+
+\paragraph{The question.} The $n!$ argument is correct for positive counts. In a sum of phases, however, the leading terms can cancel almost completely, and then factors of size $e^{O(n\log n)}$, or terms that are negligible in a count, decide the answer. We therefore ask: what do the \emph{exact} path sums over two-level orders do, for each of the standard ways of weighting histories, at fixed couplings inside the range where suppression was claimed?
+
+\paragraph{What is new.} Section~\ref{sec:results} states the results precisely. In outline:
+\begin{enumerate}
+\item None of the four weightings follows the leading-entropy rate $\tfrac14\log|1+\zeta|$ throughout the claimed range. The arbitrarily labelled, naturally labelled and inverse-automorphism sums have quadratic rate exactly zero outside a set of couplings of Hausdorff dimension zero (Theorem~\ref{generic}).
+\item The unit-weight sum over orders, the most literal reading of the sum written in \cite[Eq.~(3.3)]{lc}, is not suppressed. At the alternating phase $\zeta=-1$ it grows like $2^{n^2/8}$ (Theorem~\ref{main}). Throughout their whole sufficient range a set of couplings of positive measure keeps quadratic growth along infinitely many $n$ (Theorem~\ref{off}).
+\item The inverse-automorphism weight therefore decides the qualitative outcome: with it the sector tends to zero, at most like $3^n/n!$ and, at almost every coupling, no faster than $e^{-O(n\log n)}$; without it, it grows at $\zeta=-1$ and, along infinitely many $n$, on a set of couplings of positive measure. Relative to the unsigned count, all measures still suppress it at a quadratic rate (Corollary~\ref{cor}).
+\item The failing step is located exactly (Proposition~\ref{layers}). On one fixed, labelled, balanced pair of layers the exact sum matches the exponential factor of the saddle-point estimate. Summing that same count over layer sizes already gives a sum tending to $2$. In Loomis and Carlip's own integral, short end segments of the contour are bounded only by $O(n^{-2})$, with no matching lower bound proved here, and at the sampled couplings the integral is numerically far larger than the saddle term (Remark~\ref{integral}).
+\end{enumerate}
+The tools are a minimum-set decomposition for labelled sums, Jensen's formula for counting their zeros, P\'olya--Burnside counting for the unit-weight sum, and Remez's inequality for real polynomials. Whichever of the four weightings is taken to represent the sum written in \cite{lc}, the leading-entropy rate fails. The results concern absolute amplitudes of the two-level sector at fixed cardinality. They do not decide whether two-level orders dominate the full path sum relative to manifold-like orders, and they do not evaluate other heights.
+
+\paragraph{Roadmap.} Section~\ref{sec:setting} fixes notation. Section~\ref{sec:results} states the theorems. Section~\ref{sec:where} identifies where the leading-entropy estimate fails and reports numerics at fixed couplings. Section~\ref{sec:labelled} proves the labelled results, Section~\ref{sec:unit} the alternating-phase result for unit weight, and Section~\ref{sec:interior} the interior and relative results. Section~\ref{sec:isolated} removes isolated events. Section~\ref{sec:checks} describes the exact checks and states open problems.
+
+\section{Setting and notation}\label{sec:setting}
+Two-level orders, their links and the four ways of weighting them are defined below, together with the range of couplings in which Loomis and Carlip predict suppression.
+
+A \emph{two-level order} on $n$ elements is a partial order with no chain $x\prec y\prec z$ of three distinct elements, that is, of height at most two. A \emph{link} is a related pair with no element between them; in a two-level order every related pair is a link, and $e(C)$ denotes their number. An element related to no other is \emph{isolated}. Every element is minimal or maximal; isolated elements are both. We keep time orientation, so an order and its dual are identified only when they are isomorphic as orders. Let $\mathcal B_n$ be the set of isomorphism classes of two-level orders with $n$ elements, including the antichain, as in \cite[Sec.~4]{lc}. The maximal number of links is $M_n=\lfloor n^2/4\rfloor$, attained by a complete balanced two-level order.
+
+Removing the common phase $e^{i\mu n}$ leaves the \emph{reduced amplitude}, in which an order with $e$ links contributes $\zeta^{e}$, with $\zeta=e^{i\mu\lambda_0}$. We write $\zeta=e^{-i\phi}$, $0\le\phi\le\pi$, and $y=\cos\phi$; thus $\phi=2\beta$ in the notation of \cite[Eq.~(4.8)]{lc}, and $|1+\zeta|=2|\cos\beta|$. All sums below have real coefficients, so their values at $\zeta$ and $\bar\zeta$ are complex conjugates and $0\le\phi\le\pi$ loses nothing. The four measures are
+\begin{equation}
+ U_n(\zeta)=\sum_{C\in\mathcal B_n}\zeta^{e(C)}, \qquad
+ G_n(\zeta)=\sum_{C\in\mathcal B_n}\frac{\zeta^{e(C)}}{|\Aut C|},\qquad L_n=n!\,G_n,
+ \label{measures}
+\end{equation}
+and $N_n(\zeta)$, the sum over relations on the labels $1,\dots,n$ in which every relation points from a smaller to a larger label (\emph{natural labels}). The unit-weight sum $U_n$ is the sum over orders written in \cite[Eq.~(3.3)]{lc}; $G_n$ includes the optional symmetry factor of \cite{dll}; $L_n$ is the sum over all labelled orders on $n$ labels, since an order $C$ has $n!/|\Aut C|$ labellings; and $N_n$ weights $C$ by its number of linear extensions divided by $|\Aut C|$, as in the sample spaces of \cite{hrss,mss}.
+
+\emph{The Loomis--Carlip range.} Their sufficient condition $\tan\beta>((27/4)e^{-1/2}-1)^{1/2}$ with $\tan\beta>0$ is, on $0\le\phi\le\pi$, the arc $\phi_*<\phi<\pi$ with $\phi_*\approx2.10771$; equivalently, for $\zeta\ne-1$,
+\begin{equation}
+ |1+\zeta|<\rho_*=\frac{4}{3\sqrt3}\,e^{1/4}\approx0.98844,\qquad
+ y<y_*=\frac{8}{27}\sqrt e-1\approx-0.51149 .
+ \label{range}
+\end{equation}
+Indeed $\cos^2\beta=1/(1+\tan^2\beta)$ and $y=2\cos^2\beta-1$.\footnote{The equivalent form \cite[Eq.~(A.17)]{lc} is printed with $e^{-1/4}$; its stated value $0.4942$ and Eq.~(4.15) correspond to $|\cos\beta|<2\cdot3^{-3/2}e^{1/4}$.} The leading-entropy rate predicted there is $\tfrac14\log|1+\zeta|<0$. The alternating phase $\zeta=-1$ ($\beta=\pi/2$) is the endpoint of this arc, where the saddle-point formula degenerates; the interior results below carry the comparison.
+
+\section{Results}\label{sec:results}
+The four exact sums behave differently, but none follows the leading-entropy rate; proofs are in Sections~\ref{sec:where}--\ref{sec:isolated}.
+
+\begin{theorem}[Alternating phase]\label{main}
+For $n\ge1$, $G_n(-1)=(-1)^{n+1}/n!$, and $N_n(-1)=0$ for $n\ge2$. For all sufficiently large $n$, $U_n(-1)>0$ and
+\begin{equation}
+ \log U_n(-1)=\frac{\log 2}{8}\,n^2+O(n\log n).
+ \label{eqrate}
+\end{equation}
+Exact computation gives $U_n(-1)>0$ for every $n\le40$ except $n=2$, where $U_2(-1)=0$. On the whole closed arc $|1+\zeta|\le1$ of the unit circle, $|L_n(\zeta)|$ and $|N_n(\zeta)|$ are at most $3^n$ and $|G_n(\zeta)|\le3^n/n!$.
+\end{theorem}
+
+\begin{theorem}[Labelled and symmetry-weighted sums]\label{generic}
+On the open arc $|1+\zeta|<1$ of the unit circle, outside a set of Hausdorff dimension zero,
+\[
+ \lim_{n\to\infty}\frac{\log|L_n(\zeta)|}{n^2}=
+ \lim_{n\to\infty}\frac{\log|N_n(\zeta)|}{n^2}=
+ \lim_{n\to\infty}\frac{\log|G_n(\zeta)|}{n^2}=0 .
+\]
+For almost every $\phi$ in this arc all three logarithms are $O_\zeta(n\log n)$ in absolute value.
+\end{theorem}
+
+\begin{theorem}[Unit weight inside the range]\label{off}
+Let $0<h\le2$, $I=[-1,-1+h]$ and $0<\gamma<(\log 2)/8$. The set of $y\in I$ for which
+\[
+ |U_n(e^{-i\arccos y})|\ge e^{\gamma n^2}\quad\text{for infinitely many }n
+\]
+has Lebesgue measure at least $|I|\tanh^2\!\big((\log 2-8\gamma)/2\big)$. In particular, with $h=y_*+1=\tfrac{8}{27}\sqrt e$ the set, with the two endpoints of $I$ removed, lies in the Loomis--Carlip range~\eqref{range}, and the corresponding set of angles $\phi$ also has positive measure. For $h\le 1/2$,
+\begin{equation}
+ \lim_{n\to\infty} \frac1{n^2}\log
+ \Big(\frac1{|I|}\int_I |U_n(e^{-i\arccos y})|^2\,dy\Big)
+ =\frac{\log2}{4}.
+ \label{average}
+\end{equation}
+\end{theorem}
+
+Because the bound holds for every $h$, the large-value set is not concentrated at the endpoint: writing $c=\tanh^2((\log2-8\gamma)/2)$, it has measure at least $ch/2$ inside $[-1+ch/2,\,-1+h]$. For $\gamma=(\log2)/16$, $c\approx2.94\%$; as $\gamma\to0$, $c\to1/9$. Theorem~\ref{off} does not name individual couplings and does not assert growth for every large $n$; Section~\ref{sec:where} reports numerics at named couplings. Intersecting its large-value set with the generic set of Theorem~\ref{generic} keeps positive measure, so the two measures are compared at the same couplings.
+
+\begin{corollary}[Absolute and relative suppression]\label{cor}
+(a) None of the four weightings obeys the leading-entropy rate $\tfrac14\log|1+\zeta|$ throughout the open arc $|1+\zeta|<1$. For $L_n$, $N_n$ and $G_n$ the rate differs from it at almost every coupling of the arc. For $U_n$ and each fixed $0<\gamma<(\log2)/8$ it differs on a set of positive measure in every interval $[-1,-1+h]$ of $y$ with $0<h\le1/2$, where $|U_n|\ge e^{\gamma n^2}$ along infinitely many $n$, and at $\zeta=-1$, where $U_n$ grows.
+(b) With inverse-automorphism weight the sector tends to zero: $|G_n(\zeta)|\le3^n/n!$ on $|1+\zeta|\le1$. With unit weight it does not tend to zero at $\zeta=-1$ or on the positive-measure set in (a).
+(c) Relative to the unsigned counts, every weighting suppresses the sector: uniformly on the arc $|1+\zeta|\le1$,
+\[
+ \frac{|U_n(\zeta)|}{U_n(1)}\le e^{-(\log2)n^2/8+O(n\log n)},\qquad
+ \frac{|A_n(\zeta)|}{A_n(1)}\le e^{-(\log2)n^2/4+O(n\log n)}\quad(A=L,N,G),
+\]
+and at $\zeta=-1$ the first ratio has exactly the quadratic rate $-(\log2)/8$.
+\end{corollary}
+
+\begin{proposition}[Where the estimate fails]\label{layers}
+(a) On prescribed, labelled layers of sizes $m$ and $b$, the sum over all sets of relations from the lower to the upper layer is $(1+\zeta)^{mb}$. For $m=b=n/2$ its modulus is $(2|\cos\beta|)^{n^2/4}$, the modulus of the exponential in \cite[Eq.~(4.13)]{lc}.
+(b) The labelled two-colour sum $S_n(\zeta)=\sum_{m=0}^n\binom nm(1+\zeta)^{m(n-m)}$ tends to $2$ whenever $|1+\zeta|<1$. It sums $\zeta^{\text{(relations)}}$ over all choices of a named lower layer among $n$ labels and of relations into the upper layer, so it counts assignments of layers rather than distinct orders.
+\end{proposition}
+
+The labelled count of \cite[Eq.~(4.2)]{lc} thus reproduces the exponential factor of the saddle-point estimate exactly for one fixed pair of layers. The rate is lost as soon as the layer sizes vary: the terms $m=0$ and $m=n$ have no relations and cannot cancel. In the exact ensembles we expect the same role to be played by orders with few links, such as those with an isolated element or a maximal element of small degree, which are negligible in a count but not in an oscillating sum. Section~\ref{sec:isolated} shows that isolated elements alone are not responsible.
+
+\section{Where the leading-entropy estimate fails}\label{sec:where}
+The leading-entropy estimate is exact for one fixed pair of labelled layers and fails as soon as layer sizes vary; numerical evaluations of the continuum integral and of the exact sums at fixed couplings are consistent with this.
+
+\begin{proof}[Proof of Proposition~\ref{layers}]
+(a) Each of the $mb$ possible relations is included or not, and the binomial theorem gives $\sum_k\binom{mb}k\zeta^k=(1+\zeta)^{mb}$; with $\zeta=e^{-2i\beta}$, $|1+\zeta|=2|\cos\beta|$. The exponent in \cite[Eq.~(4.13)]{lc} is $\tfrac{n^2}4[-i\beta+\log(2\cos\beta)]$.
+(b) Put $\rho=|1+\zeta|<1$. The terms $m=0,n$ equal $1$, and by symmetry
+$|S_n-2|\le2\sum_{1\le m\le n/2}\binom nm\rho^{m(n-m)}\le2\sum_{m\ge1}(n\rho^{n/2})^m$, which tends to $0$.
+\end{proof}
+
+\begin{remark}[The continuum integral]\label{integral}
+The same effect appears in the integral that \cite{lc} evaluate. Without the common phase, \cite[Eq.~(4.7)]{lc} is proportional to $I(N)=\int_0^1 e^{N E(x)}dx$ with $N=n^2/4$, $E(x)=-2i\beta x+h(x)$ and $h(x)=-x\log x-(1-x)\log(1-x)$. At both endpoints $\Re E=0$. On the end segment $x=-iw$ of the deformed contour of \cite[App.]{lc}, $\Re E=w(\tfrac\pi2+\arctan w-2\beta)-\log\sqrt{1+w^2}$, as computed there; it vanishes at $w=0$ and has slope $\tfrac\pi2-2\beta<0$. Loomis and Carlip infer from $\Re E<0$ away from $w=0$ that this segment is exponentially suppressed \cite[Eqs.~(A.8)--(A.10)]{lc}. Because $\Re E$ vanishes at the endpoint, however, the modulus of the integrand stays close to $1$ on an interval of length of order $1/N$, and the negative slope gives only an $O(1/N)$ bound for a short end segment; the same holds at $x=1$. We have not proved a matching lower bound. Numerically the integral is far larger than the saddle term: evaluating $I(N)$ by Cauchy's theorem on the rectangle $0\to-iT\to1-iT\to1$, $T=\tfrac12\tan\beta$, confirmed by real-axis quadrature at $n=10$, gives $N|I(N)|=0.62$, $0.28$, $0.23$ and $0.19$ at $\beta/\pi=0.36$ and $n=10$, $20$, $40$, $80$, and values within $0.01$ of the last three at $\beta/\pi=0.40$ and $0.45$, whereas the modulus of the saddle term at $n=80$ is below $10^{-112}$ (Section~\ref{sec:checks}). These values are consistent with decay at a rate slower than any $e^{-bn^2}$ at the sampled couplings. More generally, a leading logarithmic counting estimate alone does not control the exponential rate of an oscillatory sum or integral.
+\end{remark}
+
+\paragraph{Numerics at fixed couplings.} Table~\ref{tab:pointwise} reports the exact sums, evaluated with 50-digit arithmetic from formulas \eqref{lab} and \eqref{burn} below, at four couplings inside the range~\eqref{range}. The unit-weight rate is positive at every $n$ computed and drifts upward, though not monotonically, at each coupling, whereas the leading-entropy rate is negative. The labelled sums stay of size $e^{O(n)}$ and the symmetry-weighted rate is negative but tends to zero, as Theorems~\ref{main} and~\ref{generic} require. These values are illustrations, not proofs. They suggest the following.
+
+\begin{conjecture}
+For every fixed $\zeta$ on the arc $|1+\zeta|<1$, $\liminf_{n}n^{-2}\log|U_n(\zeta)|>0$.
+\end{conjecture}
+
+The obstacle is that the terms of \eqref{burn} are no longer positive away from $\zeta=-1$, so the lower bound of Section~\ref{sec:unit} does not transfer.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{r r r r r r r r}
+\toprule
+$\phi/\pi$ & $y$ & $\tfrac14\log|1+\zeta|$ & \multicolumn{3}{c}{$n^{-2}\log|U_n(\zeta)|$} & $\log|L_{26}(\zeta)|$ & $26^{-2}\log|G_{26}(\zeta)|$\\
+ & & & $n=18$ & $n=22$ & $n=26$ & & \\
+\midrule
+0.68 & $-0.5358$ & $-0.0093$ & $+0.0318$ & $+0.0336$ & $+0.0366$ & $24.26$ & $-0.0547$\\
+0.75 & $-0.7071$ & $-0.0668$ & $+0.0259$ & $+0.0268$ & $+0.0298$ & $16.99$ & $-0.0655$\\
+0.85 & $-0.8910$ & $-0.1904$ & $+0.0385$ & $+0.0404$ & $+0.0423$ & $10.68$ & $-0.0748$\\
+0.95 & $-0.9877$ & $-0.4630$ & $+0.0509$ & $+0.0530$ & $+0.0550$ & $5.41$ & $-0.0826$\\
+\bottomrule
+\end{tabular}
+\caption{The exact path sums at fixed couplings $\zeta=e^{-i\phi}$ in the Loomis--Carlip range, against the leading-entropy rate (third column). Output of \texttt{code/numerics.py}, rounded.}
+\label{tab:pointwise}
+\end{table}
+
+\section{Labelled sums}\label{sec:labelled}
+The labelled sums have closed forms whose zeros are sparse in the relevant disk, and this forces quadratic rate zero (Theorem~\ref{generic} and the labelled parts of Theorem~\ref{main}).
+
+Every nonminimal element of a two-level order is maximal and has a nonempty set of predecessors, all of them minimal. Fix the set of $m$ minimal elements of a labelled ground set, isolated elements included. Each of the other $n-m$ elements chooses a nonempty set of predecessors among the minima, and summing $\zeta^{\text{(number chosen)}}$ over these choices gives $(1+\zeta)^m-1$. Consequently
+\begin{equation}
+ L_n(\zeta)=\sum_{m=0}^n \binom nm\big[(1+\zeta)^m-1\big]^{n-m},
+ \qquad G_n(\zeta)=L_n(\zeta)/n!,
+ \label{lab}
+\end{equation}
+with the empty-product convention. At $\zeta=-1$ the term $m=0$ vanishes for $n>0$, and the remaining binomial sum is $(-1)^{n+1}$. If $|1+\zeta|\le1$, each bracket has modulus at most $2$, so $|L_n|\le\sum_m\binom nm2^{n-m}=3^n$.
+
+For natural labels, fix the set $A\subseteq[n]$ of minima. An element $j\notin A$ can choose predecessors only among $A\cap[1,j-1]$, so
+\[
+ N_n(\zeta)=\sum_{A\subseteq[n]}\prod_{j\notin A}
+     \left[(1+\zeta)^{|A\cap[1,j-1]|}-1\right].
+\]
+The same bound $3^n$ holds. At $\zeta=-1$ a nonzero term needs $1\in A$ and has sign $(-1)^{n-|A|}$; summing over the remaining $n-1$ labels gives $0$ for $n\ge2$.
+
+\paragraph{Zeros of the labelled polynomials.} Put $t=1+\zeta$, so that the arc $|1+\zeta|<1$ becomes part of the open unit disk in $t$. The polynomial $D_n(t)=L_n(t-1)$ satisfies $|D_n(0)|=1$. The polynomial $N_n(t-1)$ has a simple zero at $t=0$ for $n\ge2$: in the coefficient of $t$, a nonzero product requires $1\in A$; mark the one factor, at an index $j\notin A$, that contributes $t$ rather than its constant term; this requires $1$ to be the only earlier minimum; summing over the choices of minima after $j$ cancels because their constant weights are $+1$ and $-1$, unless $j=n$. Only $j=n$, $A=\{1\}$ survives, with coefficient $(-1)^{n-2}$. Hence $H_n(t)=N_n(t-1)/t$ is a polynomial with $|H_n(0)|=1$. On $|t|\le1$ we have $|D_n|\le3^n$ and, by the maximum-modulus principle, $|H_n|\le3^n$.
+
+The idea of the next proof is that a polynomial that is not small at the centre of a disk and not large on its boundary has few zeros inside (Jensen's formula), and away from those zeros it cannot be very small (Harnack's inequality applied after the zeros are divided out).
+
+\begin{proof}[Proof of Theorem~\ref{generic}]
+Let $p_n$ be $D_n$ or $H_n$. Fix $0<r<R<S<1$, choosing $R$ and $S$ so that no $p_n$ vanishes on $|t|=R$ or $|t|=S$; this is possible because the excluded radii form a countable set. Jensen's formula at radius $S$ gives
+\[
+ K_n\log(S/R)\le
+ \frac1{2\pi}\int_0^{2\pi}\log|p_n(Se^{iu})|\,du-\log|p_n(0)|
+ \le n\log3 ,
+\]
+where $K_n$ counts zeros in $|t|<R$ with multiplicity; so $K_n=O(n)$. Let $B_n$ be the product of the $K_n$ factors $R(t-a)/(R^2-\bar a t)$, one per zero $a$. These factors have modulus one on $|t|=R$, so $g_n=p_n/B_n$ is analytic and zero-free on $|t|\le R$ with $|g_n|\le3^n$ there. Thus $v_n=n\log3-\log|g_n|$ is a nonnegative harmonic function on $|t|<R$ with $v_n(0)=n\log3+\log|B_n(0)|\le n\log3$, and Harnack's inequality gives $v_n(t)\le\frac{R+r}{R-r}\,n\log 3$ for $|t|\le r$.
+
+For $|t|\le r$ at distance at least $\eta_n$ from every zero counted in $K_n$, each factor of $B_n$ has modulus at least $\eta_n/(R+r)$. With a constant $C$ depending only on $r,R,S$,
+\[
+ \log|p_n(t)|\ge -C n\big(1+|\log\eta_n|\big).
+\]
+Take $\eta_n=e^{-\sqrt n}$. For any $s>0$, $\sum_nK_n(2\eta_n)^s<\infty$, so the set of $t$ lying in infinitely many exceptional disks has $s$-dimensional Hausdorff measure zero, by covering it with the disks of index $\ge j$ for each $j$. Every other $t$ with $|t|\le r$ satisfies $\log|p_n(t)|\ge-O(n^{3/2})$ for all $n\ge n_0(t)$. Combined with $|p_n|\le3^n$, this gives quadratic rate zero. The map from the angle $\phi$ to $t=1+e^{-i\phi}$ and its local inverse are Lipschitz, so the exceptional angles also have dimension zero. With $\eta_n=n^{-3}$ instead, the exceptional disks meet the unit circle $|t-1|=1$ in arcs of total length $O(\sum_n n\cdot n^{-3})<\infty$, so by the Borel--Cantelli lemma almost every angle satisfies $|\log|p_n||=O(n\log n)$ eventually. Exhausting $|t|<1$ by countably many radii $r$ and taking the union of the exceptional sets proves the claims for $L_n$ and for $N_n=tH_n$ (multiplying by a fixed $t\ne0$ changes the logarithm by a constant). Division by $n!$ changes it by $O(n\log n)$, which gives $G_n$.
+\end{proof}
+
+\section{Unit weight at the alternating phase}\label{sec:unit}
+The unit-weight sum at $\zeta=-1$ grows like $2^{n^2/8}$; the proof first converts the sum over orders into a sum over bicoloured graphs, then counts those by P\'olya--Burnside averaging, and finally controls a difference of two large numbers.
+
+Give the two classes of a bipartite graph the permanent names \emph{bottom} and \emph{top}. For fixed class sizes $(m,b)$ a possible edge is a possible relation from a bottom to a top element, and independent permutations of the two classes preserve the order. Let $F_{m,b}(\zeta)$ be the sum of $\zeta^{\text{edges}}$ over orbits of $m\times b$ zero--one matrices under row and column permutations, allowing zero rows and columns, and put $F_n=\sum_{m+b=n}F_{m,b}$; either class may be empty. Named classes give each isolated element an artificial choice of colour; the next lemma removes it.
+
+\begin{lemma}\label{iso}
+For all $n\ge0$, $U_n(\zeta)=F_n(\zeta)-F_{n-1}(\zeta)$, with $F_{-1}=0$.
+\end{lemma}
+\begin{proof}
+Delete all isolated elements and fix the remaining order, its \emph{core}. Each nonisolated element is either a source or a sink, so its colour is forced. Adding $i$ isolated elements to the core gives one order but $i+1$ bicoloured graphs, one for each number coloured bottom, and adds no edges. The generating functions in the number of elements therefore differ by the factor $(1-z)^{-1}$, since $\sum_{i\ge0}(i+1)z^i=(1-z)^{-2}$ while $\sum_{i\ge0}z^i=(1-z)^{-1}$. Summing over cores, including the empty core, gives the identity.
+\end{proof}
+
+For a partition $\lambda$ with $a_j$ parts of size $j$, put $z_\lambda=\prod_j j^{a_j}a_j!$; then $1/z_\lambda$ is the fraction of permutations with cycle type $\lambda$. Burnside's lemma, which counts orbits as the average number of fixed points, gives in its weighted form
+\begin{equation}
+ F_{m,b}(\zeta)=\sum_{\lambda\vdash m,\,\nu\vdash b}\frac1{z_\lambda z_\nu}
+ \prod_{r\in\lambda,\,s\in\nu}\big(1+\zeta^{\lcm(r,s)}\big)^{\gcd(r,s)},
+ \label{burn}
+\end{equation}
+with repeated parts taken with multiplicity. A row cycle of length $r$ and a column cycle of length $s$ split their $rs$ cells into $\gcd(r,s)$ orbits of size $\lcm(r,s)$, and an invariant edge set contains each orbit entirely or not at all. This is the classical product-group method for bicoloured graphs \cite{harary}, with both colours kept named even when $m=b$.
+
+At $\zeta=-1$ an orbit of odd size contributes $0$. A term survives only if one side has only even cycles, since an odd cycle on each side would create an odd orbit. Each surviving term equals $2^o/(z_\lambda z_\nu)$, where $o=\sum_{r,s}\gcd(r,s)\le mb/2$ is the number of orbits. Equivalently, $F_{m,b}(-1)$ counts the orbits of matrices that are equivalent, under row and column permutations, to their complements: averaging the number of solutions of $gX=\overline X$ over all $g$ counts each such orbit once, and an orbit of even size admits two alternating choices while an odd one admits none. These are self-complementary bipartite graphs with named classes. Quinn gave the generating function for self-complementary bipartite graphs with prescribed class sizes and tabulated the numbers for small sizes \cite{quinn}, as recorded in \cite[\S7.37, Table~7.6]{farrugia}. Our values agree with that table for all class sizes up to $3\times4$ except $(2,2)$, where we count $3$ and the table $2$, because there the two classes may be interchanged. We make no priority claim for the enumeration of self-complementary bipartite graphs.
+
+Write $f_n=F_n(-1)$. Since the weights $1/(z_\lambda z_\nu)$ sum to one for each split $m+b=n$,
+\begin{equation}
+ f_n\le(n+1)\,2^{n^2/8}.
+ \label{fup}
+\end{equation}
+For a lower bound choose $b$ even and within one of $n/2$, and $m=n-b$. Take the identity on the $m$ rows and $b/2$ disjoint transpositions on the columns; the $mb/2$ orbits each hold two cells, so
+\begin{equation}
+ f_n\ge\frac{2^{mb/2}}{m!\,2^{b/2}(b/2)!}
+       =\exp\{(\log2)n^2/8-O(n\log n)\}.
+ \label{flow}
+\end{equation}
+These bounds settle the exponent for named classes. Lemma~\ref{iso} requires the difference $f_n-f_{n-1}$, which needs a separate argument.
+
+\begin{lemma}\label{diff}
+For large $n$, $f_{n-1}/f_n=O(n\,2^{-n/16})$.
+\end{lemma}
+\begin{proof}
+In $f_{n-1}$, the terms with at most $n^2/16$ orbits contribute at most $n2^{n^2/16}$ in total. For each other nonzero term, choose an all-even side, the bottom side if both qualify. If it has $k$ cycles, then $o\le k(n-1)<kn$, because $\gcd(r,s)$ never exceeds the length $s$ of the cycle on the other side and those lengths sum to at most $n-1$. Thus $k>n/16$.
+
+Adjoin a fixed point to the opposite side. Its new cells form $k$ orbits of even size, so the numerator $2^o$ gains a factor $2^k$, while the denominator $z$ of that side gains a factor $a_1+1\le n$, where $a_1$ was its number of fixed points. Each resulting pair of cycle types arises from at most two source pairs, since deleting one fixed point from either side recovers the source. As all weights are nonnegative,
+\[
+ f_{n-1}\le n\,2^{n^2/16}+2n\,2^{-n/16} f_n.
+\]
+By \eqref{flow} the first term is smaller than $f_n$ by a factor $e^{-(\log2)n^2/16+O(n\log n)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, unit weight]
+By Lemma~\ref{iso}, $U_n(-1)=f_n-f_{n-1}$; Lemma~\ref{diff} and \eqref{fup}--\eqref{flow} give positivity for large $n$ and \eqref{eqrate}. The exact values for $n\le40$ come from \eqref{burn} (Section~\ref{sec:checks}). The labelled parts were proved in Section~\ref{sec:labelled}.
+\end{proof}
+
+For comparison, at the unsigned phase $\zeta=1$ the balanced labelled layers alone carry $2^{\lfloor n^2/4\rfloor}$ matrices, and each order is realised by at most $n!$ of them, so $U_n(1)\ge2^{\lfloor n^2/4\rfloor}/n!$; summing over at most $n+1$ splits gives $U_n(1)\le(n+1)2^{n^2/4}$. Hence $\log U_n(1)=(\log2)n^2/4+O(n\log n)$: interference at $\zeta=-1$ halves the leading entropy, but the absolute amplitude still grows. For the labelled counts, $2^{M_n}\le N_n(1)\le L_n(1)\le2^n2^{M_n}$: every set of relations from the first $\lfloor n/2\rfloor$ labels to the others is a distinct naturally labelled two-level order, natural labellings are labellings, and \eqref{lab} gives $L_n(1)\le\sum_m\binom nm2^{m(n-m)}$.
+
+\section{Couplings inside the suppression range}\label{sec:interior}
+Theorem~\ref{off} and Corollary~\ref{cor} are proved here. The idea is that $|U_n|^2$ is a real polynomial of degree at most $M_n$ in $y=\cos\phi$; it is huge at $y=-1$, and Remez's inequality says that a polynomial of that degree cannot then be small on most of an interval.
+
+\begin{proof}[Proof of Theorem~\ref{off}]
+Write $U_n(\zeta)=\sum_{j=0}^{M_n}c_j\zeta^j$ with nonnegative integers $c_j$. On the unit circle, pairing opposite powers in $U_n(\zeta)U_n(\bar\zeta)$ gives
+\[
+ P_n(y)=|U_n(e^{-i\arccos y})|^2
+       =\sum_j c_j^2+2\sum_{k=1}^{M_n}
+          \Big(\sum_{j=0}^{M_n-k}c_jc_{j+k}\Big)T_k(y),
+\]
+where $T_k(\cos\phi)=\cos(k\phi)$ is the Chebyshev polynomial. So $P_n$ is a real polynomial of degree at most $M_n$, and by Theorem~\ref{main}, $\log P_n(-1)=(\log2+o(1))M_n$.
+
+Let $\delta_n$ be the fraction of $I$ on which $P_n(y)\ge e^{2\gamma n^2}$, and $E$ its complement in $I$. Remez's inequality \cite[Theorem~1.1]{remez}, rescaled affinely from $[-1,1]$ to $I$ (any $h\in(0,2]$), gives for $\delta_n<1$
+\[
+ P_n(-1)\le \sup_I P_n\le e^{2\gamma n^2}
+  T_{M_n}\!\Big(\frac{1+\delta_n}{1-\delta_n}\Big)
+ \le e^{2\gamma n^2}
+ \exp\!\Big[M_n\arcosh\Big(\frac{1+\delta_n}{1-\delta_n}\Big)\Big].
+\]
+Taking logarithms, dividing by $M_n$ and using $n^2/M_n\to4$ shows that $\arcosh((1+\delta_n)/(1-\delta_n))\ge\log2-8\gamma-o(1)$. Since $\arcosh((1+\delta)/(1-\delta))=2\artanh\sqrt\delta$, we get $\liminf_n\delta_n\ge\tanh^2((\log2-8\gamma)/2)$, which also covers indices with $\delta_n=1$.
+
+If $A_n$ is the large-value set at index $n$, its limsup is the decreasing intersection of the sets $\bigcup_{n\ge j}A_n$, each of measure at least $\sup_{n\ge j}|A_n|$; hence $|\limsup A_n|\ge\limsup|A_n|$, which proves the measure bound. The endpoint $-1$ has measure zero. Since $y=\cos\phi$ is Lipschitz in $\phi$, a null set of angles cannot have an image of positive measure, so the angle set has positive measure. For $h=\tfrac8{27}\sqrt e$, $I$ without its two endpoints lies in \eqref{range}.
+
+For \eqref{average}, let $h\le1/2$, so that $y\le-1/2$ and $|1+\zeta|\le1$ on $I$. In \eqref{burn}, an orbit of size $\ell\ge2$ gives $|1+\zeta^\ell|\le2\le2^{\ell/2}$ and an orbit of size one gives $|1+\zeta|\le1$, so each term is at most $2^{mb/2}/(z_\lambda z_\nu)$. Hence $|F_n(\zeta)|\le(n+1)2^{n^2/8}$ and, by Lemma~\ref{iso}, $|U_n(\zeta)|\le(2n+1)2^{n^2/8}$ uniformly on $I$; this is the upper bound. For the lower bound, for every $\gamma<(\log2)/8$ the set where $P_n\ge e^{2\gamma n^2}$ occupies a fraction at least $\tanh^2((\log2-8\gamma)/2)-o(1)$ of $I$ for all large $n$; letting $\gamma\to(\log2)/8$ gives \eqref{average}. This is an average over couplings of a mathematical diagnostic, not a quantum probability, which would need a normalisation and a decoherence rule.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor}]
+(a) For $L_n,N_n,G_n$ this is Theorem~\ref{generic}, since $\tfrac14\log|1+\zeta|<0$ is finite on the open arc away from $\zeta=-1$, a single point that may be included in the exceptional set. For $U_n$, on the positive-measure set of Theorem~\ref{off} the upper limit of $n^{-2}\log|U_n|$ is at least $\gamma>0$; at $\zeta=-1$ use Theorem~\ref{main}. (b) is Theorem~\ref{main} together with Theorem~\ref{off}. (c) The uniform bound $|U_n|\le(2n+1)2^{n^2/8}$ from the proof of Theorem~\ref{off} holds on the whole arc $|1+\zeta|\le1$, and $|L_n|,|N_n|\le3^n$ by Theorem~\ref{main}. Divide by the unsigned values bounded below at the end of Section~\ref{sec:unit}; $G_n$ has the same ratio as $L_n$. The rate of the first ratio at $\zeta=-1$ follows from \eqref{eqrate}.
+\end{proof}
+
+\section{Excluding isolated events}\label{sec:isolated}
+The distinctions between the weightings do not depend on isolated (causally disconnected) elements.
+
+Restrict every sum to orders with no isolated element, so that each minimal element is a strict source and each maximal element a strict sink, and mark the restricted sums with a circle. For unit weight the generating series of the restricted sums is $(1-z)^2\sum_nF_n(\zeta)z^n$, so $U_n^\circ=F_n-2F_{n-1}+F_{n-2}$. At $\zeta=-1$ this is $f_n-2f_{n-1}+f_{n-2}$, which has the same leading rate by Lemma~\ref{diff}. The polynomial $U_n^\circ$ still has degree at most $M_n$ and is bounded by $(4n+4)2^{n^2/8}$ on $I$ when $h\le1/2$, so the proof of Theorem~\ref{off} and \eqref{average} carry over.
+
+For either labelling convention, choosing the isolated labels gives $A_n=\sum_k\binom nkA_k^\circ$ for $A=L,N$; for natural labels the remaining labels keep their order after compression to $[k]$. Binomial inversion gives $A_n^\circ=\sum_k(-1)^{n-k}\binom nkA_k$, hence $|A_n^\circ|\le4^n$ on $|1+\zeta|\le1$. At $\zeta=-1$ the exponential generating functions of all labelled and naturally labelled histories are $2-e^{-z}$ and $1+z$, and removing isolated labels multiplies each by $e^{-z}$, whence
+\[
+ L_n^\circ(-1)=(-1)^n(2-2^n),\qquad
+ N_n^\circ(-1)=(-1)^n(1-n).
+\]
+These have modulus at least one for $n\ge2$. The proof of Theorem~\ref{generic} used only $|p_n(0)|\ge1$ and an exponential bound on the disk, so it applies to $L_n^\circ$, to $N_n^\circ$ (here without dividing by $t$) and to $G_n^\circ=L_n^\circ/n!$, with $\log4$ in place of $\log3$. The isolate-free ensembles therefore make the same asymptotic distinctions between weightings; finite-$n$ constants change.
+
+\section{Exact checks, scope and open problems}\label{sec:checks}
+\paragraph{Exact checks.} The program \texttt{code/verify.py} uses only exact integer arithmetic. For $n\le7$ it enumerates all $2^{21}$ upward edge sets on seven naturally ordered labels, discards those containing a three-chain, identifies isomorphic orders exactly, records automorphism multiplicities, and compares the complete edge-count polynomials of $U_n$, $L_n$, $N_n$ and their isolate-free versions with \eqref{lab}, the natural-label formula, \eqref{burn}, Lemma~\ref{iso} and the binomial inversion of Section~\ref{sec:isolated}, at every integer point $0\le\zeta\le M_n$ and at $\zeta=-1$. It evaluates the alternating sums from \eqref{burn} for $n\le24$ (Table~\ref{tab:exact}), and $f_n$ and $U_n(-1)$ for $n\le40$ by a pruned version of \eqref{burn} that keeps only terms with an all-even side; $U_{40}(-1)\approx1.22\times10^{43}$ and $f_{39}/f_{40}\approx4.6\times10^{-3}$. It also compares $F_{m,b}(-1)$ with Quinn's table. Each check raises an error on failure, also under \texttt{python -O}; the run \texttt{python3 -O code/verify.py -{}-csv results/checks.csv} takes about 20 seconds. The program \texttt{code/numerics.py} (mpmath, 50 digits) produces Table~\ref{tab:pointwise}, the values in Remark~\ref{integral} and the constants in \eqref{range}; the run \texttt{python3 -O code/numerics.py -{}-output results/numerics.json} takes a few minutes. The finite computations check definitions and algebra; the asymptotic statements rest on the proofs.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{r r r r r}
+\toprule
+$n$ & $F_n(-1)$ & $U_n(-1)$ & $L_n(-1)$ & $N_n(-1)$\\
+\midrule
+2 & 2 & 0 & $-1$ & 0\\
+3 & 4 & 2 & 1 & 0\\
+6 & 14 & 4 & $-1$ & 0\\
+10 & 260 & 134 & $-1$ & 0\\
+16 & 658960 & 524294 & $-1$ & 0\\
+24 & 85337301461692 & 80322680153518 & $-1$ & 0\\
+\bottomrule
+\end{tabular}
+\caption{Exact alternating-phase sums (output of \texttt{code/verify.py}; all $n\le24$ are in \texttt{results/checks.csv}).}
+\label{tab:exact}
+\end{table}
+
+\paragraph{Scope.} The results concern the reduced Lorentzian amplitude of the two-level sector at fixed cardinality (for sprinkled causal sets, fixed spacetime volume), with the link action that the BDG action reduces to on this sector. Typical Kleitman--Rothschild and other layered orders \cite{mss,ccs22,ccs24} contain intervals with intermediate elements, where the full action differs from the link action; we do not evaluate those sectors or the amplitude summed over all heights. The theorems test the absolute rate asserted for the two-level sector, not whether that sector dominates the full path sum relative to manifold-like orders; by Corollary~\ref{cor}(c) it is always suppressed relative to its own unsigned count.
+
+\paragraph{Open problems.} Which weighting of histories the dynamics selects; pointwise asymptotics of $U_n$ at a given interior coupling (the conjecture in Section~\ref{sec:where}); and whether the same failure of leading-entropy estimates occurs for three-layer orders, where the analysis of \cite{ccs22,ccs24} also passes from labelled counts to phase-weighted integrals.
+
+\paragraph{AI-use statement.} This paper was prepared with substantial assistance from AI systems, which drafted text, proofs and code. The proofs were checked by AI-assisted adversarial review; the exact computations check the formulas and finite values, not the asymptotic arguments. Neither has been refereed.
+
+\begin{thebibliography}{99}
+\bibitem{lc} S.~P. Loomis and S.~Carlip. Suppression of non-manifold-like sets in the causal set path integral. \emph{Classical and Quantum Gravity} 35, 024002 (2018). \url{https://doi.org/10.1088/1361-6382/aa980b}. arXiv:1709.00064.
+\bibitem{mss} A.~Mathur, A.~A. Singh and S.~Surya. Entropy and the link action in the causal set path-sum. \emph{Classical and Quantum Gravity} 38, 045017 (2021). \url{https://doi.org/10.1088/1361-6382/abd300}. arXiv:2009.07623.
+\bibitem{ccs22} P.~Carlip, S.~Carlip and S.~Surya. Path integral suppression of badly behaved causal sets. \emph{Classical and Quantum Gravity} 40, 095004 (2023). \url{https://doi.org/10.1088/1361-6382/acc50c}. arXiv:2209.00327.
+\bibitem{ccs24} P.~Carlip, S.~Carlip and S.~Surya. The Einstein--Hilbert action for entropically dominant causal sets. \emph{Classical and Quantum Gravity} 41, 145005 (2024). \url{https://doi.org/10.1088/1361-6382/ad506e}. arXiv:2311.18238.
+\bibitem{carlip24} S.~Carlip. Causal sets and an emerging continuum. \emph{General Relativity and Gravitation} 56, 95 (2024). \url{https://doi.org/10.1007/s10714-024-03281-1}. arXiv:2405.14059.
+\bibitem{hrss} J.~Henson, D.~Rideout, R.~D. Sorkin and S.~Surya. Onset of the asymptotic regime for (uniformly random) finite orders. \emph{Experimental Mathematics} 26, 253--266 (2017). \url{https://doi.org/10.1080/10586458.2016.1158134}. arXiv:1504.05902.
+\bibitem{dll} F.~Dowker, R.~Liu and D.~Lloyd-Jones. Timelike boundary and corner terms in the causal set action. \emph{Classical and Quantum Gravity} 42, 205006 (2025). \url{https://doi.org/10.1088/1361-6382/ae0be5}. arXiv:2501.00139.
+\bibitem{harary} F.~Harary. On the number of bi-colored graphs. \emph{Pacific Journal of Mathematics} 8, 743--755 (1958). \url{https://doi.org/10.2140/pjm.1958.8.743}.
+\bibitem{quinn} S.~J. Quinn. Factorisation of complete bipartite graphs into two isomorphic subgraphs. In \emph{Combinatorial Mathematics VI}, Lecture Notes in Mathematics 748, 98--111. Springer (1979). \url{https://doi.org/10.1007/BFb0102688}.
+\bibitem{farrugia} A.~Farrugia. \emph{Self-complementary graphs and generalisations: a comprehensive reference manual}. MSc thesis, University of Malta (1999). \url{https://alastairfarrugia.net/sc-graph/sc-graph-survey.pdf}.
+\bibitem{remez} A.~Brudnyi and Y.~Yomdin. Norming sets and related Remez-type inequalities. \emph{Journal of the Australian Mathematical Society} 100, 163--181 (2016). \url{https://doi.org/10.1017/S1446788715000488}. arXiv:1312.6050.
+\end{thebibliography}
+\end{document}

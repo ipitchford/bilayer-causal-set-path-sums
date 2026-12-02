@@ -1,0 +1,95 @@
+{
+ "title": "Exact two-level causal-set path sums and the leading-entropy suppression estimate",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> None of four standard weightings follows the predicted rate; the symmetry factor decides between decay and growth.</p><p><strong>Context.</strong> Causal set theory models spacetime as a finite set of events ordered by which event can influence which. Almost all such orders look nothing like a smooth spacetime, and the hope is that quantum interference in the Lorentzian path sum suppresses them. Loomis and Carlip (2018) estimated this interference for two-level orders (no chain of three events) by replacing exact counts with their leading entropy, and predicted decay like exp[(n<sup>2</sup>/4) log|1+&zeta;|] in a range of couplings, where &zeta; is the phase carried by each causal link. Later work extended the argument, treating the choice of how histories are counted as harmless because it changes a count by at most n!.</p><p><strong>Results.</strong> The exact sums are evaluated, with proofs, for four standard weightings: unit weight per order, inverse-automorphism weight, arbitrary labels and natural labels. None follows the estimate throughout the claimed range. On the open arc |1+&zeta;| &lt; 1 the three labelled or symmetry-weighted sums have quadratic rate zero outside a set of couplings of Hausdorff dimension zero. The unit-weight sum grows: at &zeta; = &minus;1 its logarithm is (log 2)n<sup>2</sup>/8 + O(n log n), and for each fixed &gamma; &lt; (log 2)/8 the Loomis&ndash;Carlip range contains a set of couplings of positive measure on which |U<sub>n</sub>| &ge; e<sup>&gamma;n<sup>2</sup></sup> for infinitely many n. With inverse-automorphism weight the sector still vanishes, but at almost every coupling no faster than e<sup>&minus;O(n log n)</sup>. On one fixed, labelled, balanced pair of layers the exact sum matches the exponential factor of the estimate, yet summing the same count over layer sizes gives a limit of 2. Relative to the unsigned count, every weighting still suppresses the sector. The same distinctions hold when isolated events are excluded.</p><p><strong>Scope and assurance.</strong> Only the two-level sector, with the link action, at fixed size; the interior unit-weight result is measure-theoretic, and growth at a named coupling is a conjecture supported by 50-digit numerics. The paper does not decide whether two-level orders dominate the full path sum relative to manifold-like orders, or which weighting is physically right. Assurance: internal AI-assisted review (Claude review and re-review; Codex gpt-6-astra adversarial review, proof audit and re-check), exact integer checks (standard library) and 50-digit numerics, replayed from a fresh copy under python -O. Not peer reviewed. Author: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-02",
+ "doi": "10.5281/zenodo.24751936",
+ "keywords": [
+  "causal sets",
+  "quantum gravity",
+  "path integral",
+  "two-level orders",
+  "bilayer causal sets",
+  "entropy suppression",
+  "Polya-Burnside counting",
+  "self-complementary bipartite graphs",
+  "Remez inequality"
+ ],
+ "notes": "Code (*.py and the CI workflow) is MIT; prose, manuscript, bibliography, results and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/bilayer-causal-set-path-sums/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/bilayer-causal-set-path-sums/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1088/1361-6382/aa980b",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/abd300",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/acc50c",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/ad506e",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s10714-024-03281-1",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1080/10586458.2016.1158134",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/ae0be5",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.2140/pjm.1958.8.743",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BFb0102688",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S1446788715000488",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://alastairfarrugia.net/sc-graph/sc-graph-survey.pdf",
+   "relation": "references",
+   "scheme": "url"
+  }
+ ]
+}

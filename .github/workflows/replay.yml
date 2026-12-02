@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  exact:
+    name: Manifest; exact checks under python -O; byte comparison; negative controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Exact checks in a fresh copy (standard library only; cwd = package root)
+        run: |
+          set -e
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/out"; cp -R code tools "$D/"; cd "$D"
+          python3 -I -c 'import sys; print(sys.version)'
+          python3 -I -B -O code/verify.py --csv out/checks.csv > out/verify.txt
+          grep -q "ALL CHECKS PASSED" out/verify.txt
+          python3 -I -B -O tools/compare_outputs.py "$GITHUB_WORKSPACE/results/verify.txt" out/verify.txt
+          python3 -I -B -O tools/compare_outputs.py "$GITHUB_WORKSPACE/results/checks.csv" out/checks.csv
+      - name: Negative controls (each sabotaged copy must exit 1 under -O)
+        run: |
+          set -e
+          D="$RUNNER_TEMP/neg"; mkdir -p "$D"; cp code/verify.py tools/compare_outputs.py results/numerics.txt "$D/"; cd "$D"
+          cp verify.py verify_quinn.py; cp verify.py verify_labelled.py
+          sed -i 's/(1, 3): 0, (1, 4): 1,/(1, 3): 0, (1, 4): 2,/' verify_quinn.py                                    # one entry of Quinn's table
+          sed -i 's/    return sum(comb(n, m) \* ((1 + q)\*\*m - 1)\*\*(n - m) for m in range(n + 1))/    return 123456789/' verify_labelled.py   # labelled-sum formula
+          for f in verify_quinn.py verify_labelled.py; do ! cmp -s $f verify.py; done
+          for f in verify_quinn.py verify_labelled.py; do
+            if python3 -I -B -O $f --csv $f.csv > $f.out 2>&1; then echo "$f accepted a sabotaged value"; exit 1; fi
+            grep -q "CHECK FAILED" $f.out; echo "$f: sabotage rejected"
+          done
+          sed 's/n=26: +0.0550/n=26: +0.0552/' numerics.txt > numerics_bad.txt
+          ! cmp -s numerics.txt numerics_bad.txt
+          if python3 -I -B -O compare_outputs.py numerics.txt numerics_bad.txt; then echo "comparator accepted a changed rate"; exit 1; fi
+          echo "negative controls fired"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"
+  numerics:
+    name: Numerics (mpmath, 50 digits) under python -O; comparison at the printed precision
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned packages
+        run: python3 -m pip install --quiet -r requirements.txt
+      - name: Run numerics.py in a fresh copy and compare with the shipped outputs
+        run: |
+          set -e
+          D="$RUNNER_TEMP/num"; mkdir -p "$D/out"; cp -R code tools "$D/"; cd "$D"
+          python3 -I -c 'import sys, mpmath; print(sys.version); print("mpmath", mpmath.__version__)'
+          python3 -I -B -O code/numerics.py --output out/numerics.json > out/numerics.txt
+          grep -q "ALL CHECKS PASSED" out/numerics.txt
+          python3 -I -B -O tools/compare_outputs.py "$GITHUB_WORKSPACE/results/numerics.txt" out/numerics.txt
+          python3 -I -B -O tools/compare_outputs.py "$GITHUB_WORKSPACE/results/numerics.json" out/numerics.json

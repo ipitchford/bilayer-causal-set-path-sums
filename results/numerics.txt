@@ -1,0 +1,34 @@
+Part A: log|U_n|/n^2 at fixed couplings (LC leading-entropy rate in brackets)
+  phi/pi=0.68 x=-0.5358 [LC -0.0093]  n=14: +0.0333, n=16: +0.0315, n=18: +0.0318, n=20: +0.0345, n=22: +0.0336, n=24: +0.0350, n=26: +0.0366
+     n=26: log|L_n| = +24.257, log|G_n|/n^2 = -0.0547, |S_n| = 1496.35
+  phi/pi=0.75 x=-0.7071 [LC -0.0668]  n=14: +0.0253, n=16: +0.0240, n=18: +0.0259, n=20: +0.0275, n=22: +0.0268, n=24: +0.0286, n=26: +0.0298
+     n=26: log|L_n| = +16.994, log|G_n|/n^2 = -0.0655, |S_n| = 1.97782
+  phi/pi=0.85 x=-0.891 [LC -0.1904]  n=14: +0.0367, n=16: +0.0375, n=18: +0.0385, n=20: +0.0394, n=22: +0.0404, n=24: +0.0413, n=26: +0.0423
+     n=26: log|L_n| = +10.678, log|G_n|/n^2 = -0.0748, |S_n| = 2.0
+  phi/pi=0.95 x=-0.9877 [LC -0.4630]  n=14: +0.0490, n=16: +0.0499, n=18: +0.0509, n=20: +0.0520, n=22: +0.0530, n=24: +0.0541, n=26: +0.0550
+     n=26: log|L_n| = +5.413, log|G_n|/n^2 = -0.0826, |S_n| = 2.0
+Part B: Loomis-Carlip integral (4.7): |I|, N|I|, saddle modulus (4.13)
+  beta/pi=0.36 n=10: |I|=0.0248296, N|I|=0.62074, saddle=0.0105991
+  beta/pi=0.36 n=20: |I|=0.00277811, N|I|=0.277811, saddle=3.09263e-8
+  beta/pi=0.36 n=40: |I|=0.000570246, N|I|=0.228098, saddle=1.79332e-29
+  beta/pi=0.36 n=80: |I|=0.000121249, N|I|=0.193999, saddle=1.62205e-113
+  beta/pi=0.40 n=10: |I|=0.0146158, N|I|=0.365396, saddle=4.83522e-6
+  beta/pi=0.40 n=20: |I|=0.00281082, N|I|=0.281082, saddle=5.12051e-22
+  beta/pi=0.40 n=40: |I|=0.000574293, N|I|=0.229717, saddle=5.15219e-85
+  beta/pi=0.40 n=80: |I|=0.000121831, N|I|=0.19493, saddle=4.22467e-336
+  beta/pi=0.45 n=10: |I|=0.0113371, N|I|=0.283428, saddle=3.87988e-13
+  beta/pi=0.45 n=20: |I|=0.00283709, N|I|=0.283709, saddle=2.75405e-51
+  beta/pi=0.45 n=40: |I|=0.000577506, N|I|=0.231003, saddle=5.59335e-203
+  beta/pi=0.45 n=80: |I|=0.00012229, N|I|=0.195665, saddle=7.61319e-809
+  real-axis cross-check at n=10, beta/pi=0.36: |I| = 0.02482961741
+Part C: constants
+  tan_beta_threshold_LC_4_15 = 1.7590003
+  beta_star = 1.0538571
+  phi_star_equals_2_beta_star = 2.1077142
+  x_star_equals_8_sqrt_e_over_27_minus_1 = -0.51148999
+  rho_star_equals_4_e_quarter_over_3_sqrt3 = 0.98844323
+  log2_over_8 = 0.086643398
+  log2_over_16 = 0.043321699
+  remez_fraction_gamma_log2_over_16 = 0.029437252
+  remez_fraction_gamma_0 = 0.11111111
+ALL CHECKS PASSED
